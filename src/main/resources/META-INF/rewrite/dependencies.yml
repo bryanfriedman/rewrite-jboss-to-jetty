@@ -1,0 +1,133 @@
+#
+# Copyright 2024 the original author or authors.
+# <p>
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+# <p>
+# https://www.apache.org/licenses/LICENSE-2.0
+# <p>
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: org.openrewrite.java.jboss.RemoveJBossDependencies
+displayName: Remove JBoss/WildFly dependencies
+description: Removes all JBoss/WildFly related dependencies from the project.
+recipeList:
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.spec.*
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.logging
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.as
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.ejb3
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.remoting
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.invocation
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.metadata
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.msc
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.threads
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.modules
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.jboss.marshalling
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.wildfly
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: org.wildfly.*
+      artifactId: "*"
+  - org.openrewrite.java.dependencies.RemoveDependency:
+      groupId: io.undertow
+      artifactId: "*"
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: org.openrewrite.java.jboss.AddJettyDependencies  
+displayName: Add Jetty dependencies
+description: Adds the necessary Jetty dependencies for a basic servlet container.
+recipeList:
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: org.eclipse.jetty
+      artifactId: jetty-server
+      version: 10.0.17
+      scope: compile
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: org.eclipse.jetty
+      artifactId: jetty-servlet
+      version: 10.0.17
+      scope: compile
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: org.eclipse.jetty
+      artifactId: jetty-webapp
+      version: 10.0.17
+      scope: compile
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: org.eclipse.jetty
+      artifactId: jetty-annotations
+      version: 10.0.17
+      scope: compile
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: org.eclipse.jetty
+      artifactId: jetty-jndi
+      version: 10.0.17
+      scope: compile
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: org.eclipse.jetty
+      artifactId: jetty-plus
+      version: 10.0.17
+      scope: compile
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: com.zaxxer
+      artifactId: HikariCP
+      version: 5.0.1
+      scope: compile
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: org.slf4j
+      artifactId: slf4j-api
+      version: 2.0.9
+      scope: compile
+  - org.openrewrite.java.dependencies.AddDependency:
+      groupId: ch.qos.logback
+      artifactId: logback-classic
+      version: 1.4.11
+      scope: runtime
+
+---
+type: specs.openrewrite.org/v1beta/recipe
+name: org.openrewrite.java.jboss.MigrateDependencies
+displayName: Migrate JBoss dependencies to Jetty
+description: Removes JBoss/WildFly dependencies and adds equivalent Jetty dependencies.
+recipeList:
+  - org.openrewrite.java.dependencies.ChangeDependency:
+      oldGroupId: org.jboss.spec.javax.servlet
+      oldArtifactId: jboss-servlet-api_4.0_spec
+      newGroupId: javax.servlet
+      newArtifactId: javax.servlet-api
+      newVersion: 4.0.1
+  - org.openrewrite.java.jboss.RemoveJBossDependencies
+  - org.openrewrite.java.jboss.AddJettyDependencies
